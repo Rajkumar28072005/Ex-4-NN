@@ -1,3 +1,6 @@
+
+<H3>NAME : RAJKUMAR G</H3>
+<H3>REGISTER NO. 212223230166</H3>
 <H3>EX. NO.4</H3>
 <H1 ALIGN =CENTER>Implementation of MLP with Backpropagation for Multiclassification</H1>
 <H3>Aim:</H3>
@@ -12,7 +15,7 @@ MLP has the following features:
 
 Ø  Adjusts the synaptic weights based on Error Correction Rule
 
-Ø  Adopts LMS.
+Ø  Adopts LMS
 
 Ø  possess Backpropagation algorithm for recurrent propagation of error
 
@@ -110,48 +113,95 @@ Normalize our dataset.
 
 8. Finally, call the functions confusion_matrix(), and the classification_report() in order to evaluate the performance of our classifier.
 
-<H3>Program:</H3> 
-
+### Program:
 ```
 import pandas as pd
+import sklearn
 from sklearn import preprocessing
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import classification_report, confusion_matrix
 
-url = 'https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data'
-names=['sepal-lenght','sepal-width','petal-length','petal-width','Class']
-irisdata=pd.read_csv(url,names=names)
+# Load Dry Bean Dataset
+data = pd.read_excel("Dry_Bean_Dataset.xlsx")
 
-x=irisdata.iloc[:,0:4]
-y=irisdata['Class']
+# Display first 5 rows
+print(data.head())
 
-le=preprocessing.LabelEncoder()
-y_encoded=le.fit_transform(y)
+# Display column names
+print(data.columns)
 
-x_train,x_test,y_train,y_test=train_test_split(x,y_encoded,test_size=0.25,random_state=42)
+# Takes first 16 columns as input features X
+X = data.iloc[:, 0:16]
 
-scaler=StandardScaler()
-scaler.fit(x_train)
-x_train=scaler.transform(x_train)
-x_test=scaler.transform(x_test)
+# Takes the last column as target variable Y
+y = data.iloc[:, 16]
 
-mlp=MLPClassifier(hidden_layer_sizes=(10,10,10),max_iter=1000)
-mlp.fit(x_train,y_train)
+# Display X and y
+print(X.head())
+print(y.head())
 
-predictions=mlp.predict(x_test)
+# Check the unique classes
+print("Classes:")
+print(y.unique())
 
-flower_predictions=le.inverse_transform(predictions)
+# Convert categorical classes into numerical values
+le = preprocessing.LabelEncoder()
+y = le.fit_transform(y)
 
-print(flower_predictions)
-print(confusion_matrix(y_test,predictions))
-print(classification_report(y_test,predictions))
+print("Encoded classes:")
+print(y[:10])
+
+# Split dataset into training and testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.20,
+    random_state=42
+)
+
+# Feature scaling
+scaler = StandardScaler()
+
+scaler.fit(X_train)
+
+X_train = scaler.transform(X_train)
+X_test = scaler.transform(X_test)
+
+# Create Multi-Layer Perceptron
+mlp = MLPClassifier(
+    hidden_layer_sizes=(10, 10, 10),
+    max_iter=1000,
+    random_state=42
+)
+
+# Train the MLP model
+mlp.fit(X_train, y_train)
+
+# Make predictions
+predictions = mlp.predict(X_test)
+
+print("Predictions:")
+print(predictions)
+
+# Evaluation of the model
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, predictions))
+
+print("\nClassification Report:")
+print(classification_report(y_test, predictions))
 ```
 
-<H3>Output:</H3>
 
-![image](https://github.com/user-attachments/assets/c49646d2-42e7-43a5-9dbe-b3558c970c84)
+
+
+### Output:
+
+<img width="908" height="451" alt="image" src="https://github.com/user-attachments/assets/bb6bcd80-e802-4cfd-be8d-c86985e7073c" />
+<img width="933" height="786" alt="image" src="https://github.com/user-attachments/assets/5e58aa4d-5180-40e4-b791-9963bc199b90" />
+<img width="696" height="509" alt="image" src="https://github.com/user-attachments/assets/2928d579-fd0c-4527-9770-aefe7ee77858" />
+
 
 <H3>Result:</H3>
 Thus, MLP is implemented for multi-classification using python.

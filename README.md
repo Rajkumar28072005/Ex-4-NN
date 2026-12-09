@@ -12,7 +12,7 @@ MLP has the following features:
 
 Ø  Adjusts the synaptic weights based on Error Correction Rule
 
-Ø  Adopts LMS
+Ø  Adopts LMS.
 
 Ø  possess Backpropagation algorithm for recurrent propagation of error
 
